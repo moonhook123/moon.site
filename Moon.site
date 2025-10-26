@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pules Moonhook</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #0d1b2a;
+    --bg-light: #f3f4f6;
+    --accent-blue: #3b82f6;
+    --accent-yellow: #fbbf24;
+    --text-light: #e5e7eb;
+    --text-dark: #111827;
+  }
+
+  * { box-sizing: border-box; margin:0; padding:0; transition:0.3s ease-in-out; }
+  body { font-family:'Inter',sans-serif; background:var(--bg-dark); color:var(--text-light); min-height:100vh; }
+  a { text-decoration:none; color:inherit; }
+  button { cursor:pointer; border:none; outline:none; font-family:inherit; }
+
+  /* HEADER */
+  header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:15px 30px; background:#111827; box-shadow:0 4px 15px rgba(0,0,0,0.3); position:sticky; top:0; z-index:100;
+  }
+
+  .logo-container { display:flex; flex-direction:column; align-items:flex-start; }
+  .logo { font-size:24px; font-weight:700; display:flex; align-items:center; gap:10px; }
+  .logo span:first-child { color:var(--accent-blue); }
+  .logo span:last-child { color:var(--accent-yellow); }
+
+  .spin-logos { margin-top:4px; display:flex; gap:8px; align-items:center; }
+  .spin-logo { width:24px; height:24px; animation:spin 10s linear infinite; }
+  @keyframes spin { 0% { transform:rotate(0deg); } 100% { transform:rotate(360deg); } }
+
+  .status { font-size:12px; margin-top:4px; color:#a1a1aa; }
+
+  .nav-icons { display:flex; gap:15px; align-items:center; position:relative; }
+  .nav-icons button { background:none; font-size:20px; color:var(--text-light); padding:5px; border-radius:50%; }
+  .nav-icons button:hover { box-shadow:0 0 10px var(--accent-blue); }
+
+  /* DROPDOWN */
+  .dropdown {
+    position:absolute; top:55px; right:0; background:#1e293b; border-radius:10px; padding:10px 0;
+    min-width:220px; box-shadow:0 4px 20px rgba(0,0,0,0.4); display:flex; flex-direction:column; gap:5px; z-index:1000;
+  }
+  .dropdown a, .dropdown-item { padding:10px 20px; font-size:14px; color:var(--text-light); cursor:pointer; }
+  .dropdown a:hover, .dropdown-item:hover { background:var(--accent-blue); color:white; }
+  .nested-dropdown { display:flex; flex-direction:column; gap:5px; margin-top:5px; padding:10px; background:#111827; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.3);}
+  .nested-dropdown input { padding:5px; border-radius:5px; border:none; outline:none; }
+  .nested-dropdown button { background:var(--accent-blue); color:white; border-radius:5px; padding:5px 10px; cursor:pointer; }
+  .hidden { display:none !important; }
+
+  /* MAIN */
+  main { display:flex; flex-direction:column; align-items:center; padding:50px 20px; text-align:center; animation:fadeIn 1s ease forwards; }
+  main h1 { font-size:28px; max-width:800px; margin-bottom:25px; font-weight:700; }
+
+  .search-container { display:flex; width:100%; max-width:600px; position:relative; }
+  .search-container input { flex:1; padding:15px 20px; border-radius:15px; border:none; outline:none;
+    font-size:16px; box-shadow:0 0 10px rgba(59,130,246,0.3); background:#1e293b; color:var(--text-light);}
+  .search-container button { position:absolute; right:0; top:50%; transform:translateY(-50%);
+    background:var(--accent-blue); padding:12px 20px; margin-right:5px; border-radius:12px; color:white; font-weight:600;
+    box-shadow:0 0 15px var(--accent-blue);}
+  .search-container button:hover { box-shadow:0 0 20px var(--accent-blue),0 0 30px var(--accent-yellow); }
+  .filter-icon { position:absolute; right:65px; top:50%; transform:translateY(-50%); font-size:18px; color:var(--accent-blue); cursor:pointer; }
+
+  .toggle-container { margin-top:15px; display:flex; align-items:center; gap:10px; }
+  .toggle-container label { position:relative; display:inline-block; width:50px; height:24px; }
+  .toggle-container label input { opacity:0; width:0; height:0; }
+  .slider { position:absolute; cursor:pointer; background-color:#ccc; border-radius:34px; top:0; left:0; right:0; bottom:0; transition:0.4s; }
+  .slider:before { position:absolute; content:""; height:18px; width:18px; left:3px; bottom:3px; background-color:white; border-radius:50%; transition:0.4s; }
+  input:checked + .slider { background-color:var(--accent-blue); }
+  input:checked + .slider:before { transform:translateX(26px); }
+
+  /* CARDS */
+  .cards { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:50px; width:100%; }
+  .card { background:#1e293b; padding:20px; border-radius:15px; min-width:250px; max-width:300px; text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.4); transition: transform 0.3s, box-shadow 0.3s; }
+  .card:hover { transform:translateY(-5px); box-shadow:0 0 25px var(--accent-blue); }
+  .card h3 { margin:10px 0; }
+  .card p { font-size:14px; color:#a1a1aa; }
+
+  /* FOOTER */
+  footer { background:#111827; padding:20px; text-align:center; margin-top:50px; display:flex; justify-content:center; flex-direction:column; gap:10px; }
+  footer a { margin:0 10px; color:var(--accent-blue); font-size:18px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn { 0% { opacity:0; transform:translateY(20px); } 100% { opacity:1; transform:translateY(0); } }
+  @keyframes spin { 0% { transform:rotate(0deg); } 100% { transform:rotate(360deg); } }
+
+  /* RESPONSIVE */
+  @media(max-width:768px) {
+    .cards { flex-direction:column; align-items:center; }
+    .search-container { flex-direction:column; }
+    .search-container button, .filter-icon { position:static; margin-top:10px; transform:none; }
+    .dropdown { right:10px; top:50px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <div class="logo">
+      <span>Pules</span>
+      <span>Moonhook</span>
+    </div>
+    <div class="spin-logos">
+      <img src="https://i.imgur.com/aQPA7Tx.jpeg" alt="Logo1" class="spin-logo">
+      <img src="https://i.imgur.com/MxzWRw1.png" alt="Logo2" class="spin-logo">
+    </div>
+    <div class="status">🟢 0 Registered users online | 🔵 0 Guests online</div>
+  </div>
+
+  <div class="nav-icons">
+    <button id="themeToggle" title="Toggle Dark Mode">🌙</button>
+    <button title="Notifications">🔔</button>
+    <button id="menuBtn" title="Menu">☰</button>
+
+    <!-- Dropdown Menu -->
+    <div id="dropdownMenu" class="dropdown hidden">
+      <!-- Report -->
+      <div class="dropdown-item" id="reportBtn">Report
+        <div id="reportForm" class="nested-dropdown hidden">
+          <label>Reason:</label>
+          <input type="text" id="reportReason" placeholder="Enter reason">
+          <label>Upload Image:</label>
+          <input type="file" id="reportImage">
+          <button id="submitReport">Submit</button>
+        </div>
+      </div>
+      <a href="#" id="getVerify">Get verify 
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828640.png" 
+             alt="Verified" 
+             style="width:16px;height:16px;vertical-align:middle;margin-left:4px;">
+      </a>
+      <a href="#">Sign up / Sign in (coming soon)</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h1>Search the best Lua scripts available in the community uploaded by users!</h1>
+  
+  <div class="search-container">
+    <input type="text" placeholder="Try 'bloxburg'">
+    <i class="filter-icon">⚙️</i>
+    <button>Search</button>
+  </div>
+
+  <div class="toggle-container">
+    <label>
+      <input type="checkbox" id="strictToggle">
+      <span class="slider"></span>
+    </label>
+    <span>Strict search (match exact input)</span>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div style="font-size:24px;">👥</div>
+      <h3>Active community</h3>
+      <p>Join hundreds of thousands of people already sharing their content!</p>
+    </div>
+    <div class="card">
+      <div style="font-size:24px;">📘</div>
+      <h3>Extensive collection</h3>
+      <p>With a huge range of scripts to choose from, explore and find what you need.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div>© 2025 Pules Moonhook | All rights reserved.</div>
+  <div>
+    <a href="#" title="Twitter">🐦</a>
+    <a href="#" title="Discord">💬</a>
+    <a href="#" title="GitHub">🐱</a>
+  </div>
+</footer>
+
+<script>
+  // Dark/light toggle
+  const themeBtn = document.getElementById('themeToggle');
+  themeBtn.addEventListener('click', () => {
+    if(document.body.style.background === '' || document.body.style.background === 'rgb(13, 27, 42)'){
+      document.body.style.background = '#f3f4f6';
+      document.body.style.color = '#111827';
+    } else {
+      document.body.style.background = '#0d1b2a';
+      document.body.style.color = '#e5e7eb';
+    }
+  });
+
+  // Hamburger dropdown
+  const menuBtn = document.getElementById('menuBtn');
+  const dropdownMenu = document.getElementById('dropdownMenu');
+  const reportBtn = document.getElementById('reportBtn');
+  const reportForm = document.getElementById('reportForm');
+  const submitReport = document.getElementById('submitReport');
+
+  menuBtn.addEventListener('click', () => dropdownMenu.classList.toggle('hidden'));
+
+  // Report nested form toggle
+  reportBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    reportForm.classList.toggle('hidden');
+  });
+
+  reportForm.addEventListener('click', e => e.stopPropagation());
+
+  // Click outside to close
+  document.addEventListener('click', e => {
+    if(!menuBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+      dropdownMenu.classList.add('hidden');
+      reportForm.classList.add('hidden');
+    }
+  });
+
+  // Submit report
+  submitReport.addEventListener('click', () => {
+    const reason = document.getElementById('reportReason').value;
+    const image = document.getElementById('reportImage').files[0];
+    if(!reason){ alert("Please enter a reason!"); return; }
+    alert("Successfully sent!");
+    document.getElementById('reportReason').value='';
+    document.getElementById('reportImage').value='';
+    reportForm.classList.add('hidden');
+  });
+
+  // Get verify popup
+  const getVerify = document.getElementById('getVerify');
+  getVerify.addEventListener('click', e => {
+    e.preventDefault();
+    alert("You must have 200+ followers to get verified!");
+  });
+</script>
+
+</body>
+</html>
